@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ===== Custom Theme Variables ===== */
+@theme {
+  --color-netflix-red: #e50914;
+  --color-netflix-red-hover: #f40612;
+  --color-netflix-black: #141414;
+  --color-netflix-dark: #181818;
+  --color-netflix-card: #232323;
+  --color-netflix-gray: #808080;
+  --color-netflix-light: #e5e5e5;
+  --color-netflix-white: #ffffff;
+  --color-netflix-overlay: rgba(0, 0, 0, 0.65);
+  --color-netflix-gradient-start: rgba(0, 0, 0, 0.85);
+  --color-netflix-gradient-end: transparent;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-netflix-black);
+  color: var(--color-netflix-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-netflix-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-netflix-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-netflix-light);
+}
+
+/* ===== Custom Utilities ===== */
+.text-shadow-hero {
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.row-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.row-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Shimmer / Skeleton Loading ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-netflix-dark) 25%,
+    var(--color-netflix-card) 50%,
+    var(--color-netflix-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* ===== Page Transition ===== */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
